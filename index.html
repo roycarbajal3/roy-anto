@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Primer Mes #09 ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            position: relative;
+            cursor: pointer;
+        }
+        .envelope-wrapper {
+            background-color: #f06292;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border-radius: 6px;
+        }
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+        }
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-top: 130px solid #ec407a;
+            border-right: 160px solid transparent;
+            border-left: 160px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s ease-in-out;
+        }
+        .envelope::after {
+            content: '';
+            position: absolute;
+            z-index: 2;
+            width: 0;
+            height: 0;
+            border-top: 110px solid transparent;
+            border-right: 160px solid #f48fb1;
+            border-bottom: 110px solid #f48fb1;
+            border-left: 160px solid #f48fb1;
+            border-radius: 0 0 6px 6px;
+        }
+        .letter {
+            position: absolute;
+            right: 20px;
+            bottom: 0;
+            width: 280px;
+            height: 200px;
+            background: #ffffff;
+            text-align: center;
+            padding: 20px 15px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: all 0.5s ease-in-out;
+            z-index: 1;
+            overflow-y: auto;
+        }
+        .letter h1 {
+            font-size: 18px;
+            color: #d81b60;
+            margin-bottom: 10px;
+        }
+        .letter p {
+            font-size: 13px;
+            color: #424242;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        .instruction {
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        /* Animación al hacer clic */
+        .container.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+        .container.open .letter {
+            transform: translateY(-130px);
+            height: 300px;
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" onclick="openCard()">
+    <div class="envelope-wrapper">
+        <div class="envelope"></div>
+        <div class="letter">
+            <h1>¡Feliz Mes #09, mi amor! ❤️</h1>
+            <p>Parece increíble lo rápido que pasa el tiempo. A pesar de los kilómetros entre Sullana y Trujillo, cada videollamada contigo hace que la distancia desaparezca por completo.</p>
+            <p>Gracias por ser mi <b>tóxica</b> preferida, la más <b>celosa</b>, <b>dramática</b> y <b>golosa</b> del mundo. Me encanta compartir cada risa y plática contigo.</p>
+            <p>Este es solo el primer paso de muchos que daremos juntos. ¡Te quiero muchísimo! 🥰</p>
+        </div>
+    </div>
+    <div class="instruction">Haz clic en el sobre para abrir 💌</div>
+</div>
+
+<script>
+    function openCard() {
+        document.querySelector('.container').classList.toggle('open');
+    }
+</script>
+
+</body>
+</html>
