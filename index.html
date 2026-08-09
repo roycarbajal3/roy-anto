@@ -4,125 +4,223 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feliz Primer Mes #09 ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+
         body {
-            background-color: #fce4ec;
+            background: linear-gradient(135deg, #ffe6ea 0%, #ffc1cc 100%);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
             overflow: hidden;
+            position: relative;
         }
+
+        /* --- Corazones Flotantes de Fondo --- */
+        .heart-bg {
+            position: absolute;
+            color: rgba(233, 30, 99, 0.35);
+            animation: floatUp linear infinite;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Contenedor Principal --- */
         .container {
             position: relative;
             cursor: pointer;
+            z-index: 10;
         }
+
         .envelope-wrapper {
             background-color: #f06292;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-            border-radius: 6px;
+            box-shadow: 0 15px 30px rgba(216, 27, 96, 0.25);
+            border-radius: 12px;
+            position: relative;
         }
+
         .envelope {
             position: relative;
-            width: 320px;
-            height: 220px;
+            width: 340px;
+            height: 230px;
         }
+
+        /* Tapa del sobre */
         .envelope::before {
             content: '';
             position: absolute;
             top: 0;
-            z-index: 2;
-            border-top: 130px solid #ec407a;
-            border-right: 160px solid transparent;
-            border-left: 160px solid transparent;
+            z-index: 4;
+            border-top: 135px solid #ec407a;
+            border-right: 170px solid transparent;
+            border-left: 170px solid transparent;
             transform-origin: top;
-            transition: transform 0.5s ease-in-out;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
         }
+
+        /* Bolsillo del sobre */
         .envelope::after {
             content: '';
             position: absolute;
-            z-index: 2;
+            z-index: 3;
             width: 0;
             height: 0;
-            border-top: 110px solid transparent;
-            border-right: 160px solid #f48fb1;
-            border-bottom: 110px solid #f48fb1;
-            border-left: 160px solid #f48fb1;
-            border-radius: 0 0 6px 6px;
+            border-top: 115px solid transparent;
+            border-right: 170px solid #f48fb1;
+            border-bottom: 115px solid #f48fb1;
+            border-left: 170px solid #f48fb1;
+            border-radius: 0 0 12px 12px;
         }
+
+        /* Sello de corazón brillante */
+        .seal {
+            position: absolute;
+            top: 105px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            font-size: 28px;
+            background: #ffffff;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        /* --- La Carta Interior --- */
         .letter {
             position: absolute;
-            right: 20px;
-            bottom: 0;
-            width: 280px;
-            height: 200px;
-            background: #ffffff;
+            right: 15px;
+            bottom: 5px;
+            width: 310px;
+            height: 210px;
+            background: linear-gradient(to bottom, #ffffff 0%, #fff9fa 100%);
             text-align: center;
-            padding: 20px 15px;
-            border-radius: 6px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            transition: all 0.5s ease-in-out;
-            z-index: 1;
+            padding: 25px 20px;
+            border-radius: 12px;
+            border: 2px dashed #f8bbd0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
             overflow-y: auto;
         }
+
+        .letter::-webkit-scrollbar {
+            width: 5px;
+        }
+        .letter::-webkit-scrollbar-thumb {
+            background: #f48fb1;
+            border-radius: 10px;
+        }
+
         .letter h1 {
-            font-size: 18px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
             color: #d81b60;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
         }
+
         .letter p {
-            font-size: 13px;
-            color: #424242;
-            line-height: 1.5;
-            margin-bottom: 8px;
+            font-size: 13.5px;
+            color: #4a4a4a;
+            line-height: 1.6;
+            margin-bottom: 12px;
         }
+
+        .highlight {
+            color: #d81b60;
+            font-weight: 600;
+        }
+
         .instruction {
             position: absolute;
-            bottom: -40px;
+            bottom: -50px;
             width: 100%;
             text-align: center;
-            color: #888;
+            color: #c2185b;
             font-size: 14px;
-            font-weight: bold;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            animation: pulse 1.8s infinite;
         }
-        /* Animación al hacer clic */
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* --- Animación de Apertura --- */
         .container.open .envelope::before {
             transform: rotateX(180deg);
-            z-index: 0;
+            z-index: 1;
         }
+
+        .container.open .seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.5);
+        }
+
         .container.open .letter {
-            transform: translateY(-130px);
-            height: 300px;
-            z-index: 3;
+            transform: translateY(-145px);
+            height: 330px;
+            z-index: 6;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
         }
     </style>
 </head>
 <body>
 
-<div class="container" onclick="openCard()">
-    <div class="envelope-wrapper">
-        <div class="envelope"></div>
-        <div class="letter">
-            <h1>¡Feliz Mes #09, mi amor! ❤️</h1>
-            <p>Parece increíble lo rápido que pasa el tiempo. A pesar de los kilómetros entre Sullana y Trujillo, cada videollamada contigo hace que la distancia desaparezca por completo.</p>
-            <p>Gracias por ser mi <b>tóxica</b> preferida, la más <b>celosa</b>, <b>dramática</b> y <b>golosa</b> del mundo. Me encanta compartir cada risa y plática contigo.</p>
-            <p>Este es solo el primer paso de muchos que daremos juntos. ¡Te quiero muchísimo! 🥰</p>
+    <div id="hearts-container"></div>
+
+    <div class="container" onclick="openCard()">
+        <div class="envelope-wrapper">
+            <div class="envelope"></div>
+            <div class="seal">💖</div>
+            <div class="letter">
+                <h1>¡Feliz Mes #09, mi amor! ✨</h1>
+                <p>Parece increíble lo rápido que pasa el tiempo. A pesar de los kilómetros entre <span class="highlight">Sullana</span> y <span class="highlight">Trujillo</span>, cada videollamada contigo hace que la distancia desaparezca por completo. 📱💞</p>
+                <p>Gracias por ser mi <span class="highlight">tóxica</span> preferida, la más <span class="highlight">celosa</span>, <span class="highlight">dramática</span> y <span class="highlight">golosa</span> del mundo. Me encanta compartir cada risa, berrinche y plática interminable contigo. 🥰</p>
+                <p>Este es solo el primer paso de muchos más que daremos juntos. ¡Te quiero con todo mi corazón! 🌹✨</p>
+            </div>
         </div>
+        <div class="instruction">✨ Toca el sobre para abrir la sorpresa 💌</div>
     </div>
-    <div class="instruction">Haz clic en el sobre para abrir 💌</div>
-</div>
 
-<script>
-    function openCard() {
-        document.querySelector('.container').classList.toggle('open');
-    }
-</script>
+    <script>
+        function openCard() {
+            document.querySelector('.container').classList.toggle('open');
+        }
 
-</body>
-</html>
+        // Crear corazones de fondo animados
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartIcons = ['❤️', '💖', '💕', '💗', '🌸', '✨'];
+
+        for (let i = 0
